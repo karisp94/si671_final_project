@@ -11,14 +11,20 @@ python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\a
 pip install -r requirements.txt
 ```
 
-## 2. Get the data (not included in this repo)
+## 2. Get the data
 
-| Dataset | Where | Put it at |
-|---|---|---|
-| WESAD (~2.5 GB zip) | https://doi.org/10.24432/C57K5T (UCI), unzip | `data/WESAD/S2/S2.pkl`, … `S17/S17.pkl` |
-| PhysioNet wearable stress (~250 MB) | https://physionet.org/content/wearable-device-dataset/1.0.1/ → "Download the ZIP file", unzip | `data/wearable-device-dataset-from-induced-stress-and-structured-exercise-sessions-1.0.1/Wearable_Dataset/STRESS/S01/…` |
+The raw data is not included in this repository. Download both datasets and unzip them into `data/`:
 
-Other locations work too: `python run.py all --wesad /path/to/WESAD --physionet /path/to/physionet`.
+| Dataset | Size | Source | Expected location |
+|---|---|---|---|
+| WESAD | ~2.5 GB | [UCI Machine Learning Repository](https://doi.org/10.24432/C57K5T) | `data/WESAD/S2/S2.pkl` … `data/WESAD/S17/S17.pkl` |
+| PhysioNet wearable stress dataset (v1.0.1) | ~250 MB | [PhysioNet](https://physionet.org/content/wearable-device-dataset/1.0.1/) → "Download the ZIP file" | `data/wearable-device-dataset-from-induced-stress-and-structured-exercise-sessions-1.0.1/Wearable_Dataset/STRESS/S01/…` |
+
+**Alternative download:** both datasets, already arranged in the folder structure above, are also available on [Google Drive](https://drive.google.com/drive/folders/1uuRzHwpFWy8OpcO1_W14VyhyZy6upUwu?usp=drive_link). Download the folder and place it in the repository as `data/`.
+
+**Using a different location:** if you keep the data somewhere else, pass the paths on the command line:
+
+    python run.py all --wesad /path/to/WESAD --physionet /path/to/physionet
 
 ## 3. Run
 
